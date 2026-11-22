@@ -7,8 +7,8 @@ una aplicación en Streamlit.
 
 El informe completo está en la [Wiki del repositorio](https://github.com/vchirinosb/f1-championship/wiki).
 
-## Curso
-Herramientas para Inteligencia Artificial - Maestría en Inteligencia Artificial Aplicada UCSM - UTPL
+## Maestría en Inteligencia Artificial Aplicada UCSM - UTPL
+Curso: Herramientas para Inteligencia Artificial
 
 ## Dataset
 
