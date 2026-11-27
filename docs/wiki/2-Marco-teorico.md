@@ -1,7 +1,8 @@
 # 2. Marco teórico
 
-Esta sección describe las tecnologías y librerías usadas en el proyecto y para qué se usó cada una. Las versiones
-exactas están en `requirements.txt`; todo se ejecuta con Python 3.13.
+Esta sección describe las tecnologías y librerías usadas en el proyecto y para qué se usó cada una, y explica los
+conceptos de machine learning en los que se basan los modelos. Las versiones exactas están en `requirements.txt`; todo
+se ejecuta con Python 3.13.
 
 ## Jupyter Lab
 
@@ -86,6 +87,70 @@ sola pieza).
 
 Los modelos se guardan con **skops**, un formato para modelos de scikit-learn que se puede inspeccionar antes de
 cargarlo (skops developers, s. f.).
+
+## Conceptos de machine learning
+
+Esta sección explica los algoritmos y las métricas que se usan en los notebooks 03 y 04. Las definiciones breves de
+todos los términos están en el [Glosario](7-Glosario).
+
+### Algoritmos de clustering
+
+El clustering es aprendizaje **no supervisado**: agrupa observaciones parecidas sin conocer una etiqueta previa. En el
+proyecto cada observación es un piloto descrito por 7 variables estandarizadas.
+
+- **K-Means.** Elige k puntos centrales (*centroides*), asigna cada piloto al centroide más cercano y recalcula cada
+  centroide como la media de sus pilotos; repite hasta que las asignaciones no cambian. Minimiza la **inercia**, la
+  suma de las distancias al cuadrado de cada punto a su centroide. Necesita fijar k y variables en la misma escala, y
+  supone grupos más o menos esféricos. Su ventaja práctica es que asigna un piloto nuevo al centroide más cercano.
+- **Clustering jerárquico (Ward).** Empieza con cada piloto como un grupo y en cada paso une los dos grupos cuya
+  fusión aumenta menos la varianza interna. El resultado es un árbol (*dendrograma*) que se corta en k grupos. No
+  depende de una inicialización al azar, pero no tiene un método para asignar observaciones nuevas.
+- **Modelo de mezcla gaussiana (GMM).** Supone que los datos provienen de k distribuciones normales y estima sus
+  medias, covarianzas y pesos con el algoritmo EM. Da una probabilidad de pertenecer a cada grupo (asignación suave),
+  pero necesita muchos datos para estimar las covarianzas: con 251 pilotos y 7 variables resultó inestable.
+- **DBSCAN.** Define los grupos como regiones densas: un punto es *núcleo* si tiene al menos `min_samples` vecinos a
+  una distancia menor que `eps`; los puntos que no alcanzan ninguna región densa se marcan como ruido (`-1`). No
+  necesita k. En el proyecto (`eps = 1.5`, `min_samples = 5`) se usó solo para buscar pilotos atípicos.
+
+Para elegir k y comparar algoritmos se usan el **método del codo** (la inercia según k) y el **coeficiente de
+silueta**, que para cada punto compara la distancia media a su grupo con la distancia media al grupo vecino y va de -1
+a 1. El **PCA** (análisis de componentes principales) resume las 7 variables en 2 para dibujar los grupos.
+
+### Algoritmos de clasificación
+
+La clasificación es aprendizaje **supervisado**: aprende a predecir una etiqueta conocida, aquí si el piloto termina en
+el podio.
+
+- **Regresión logística.** Estima la probabilidad con una combinación lineal de las variables transformada por la
+  función logística. Es rápida e interpretable, pero solo representa relaciones lineales y necesita variables
+  imputadas y estandarizadas.
+- **Árbol de decisión.** Divide los datos con preguntas sucesivas (por ejemplo, ¿salió entre los 3 primeros?) hasta
+  llegar a hojas con una proporción de podios. Captura relaciones no lineales, pero un árbol solo tiende al
+  **sobreajuste**.
+- **Random Forest** (Breiman, 2001). Entrena muchos árboles, cada uno con una muestra al azar de las filas
+  (*bagging*) y un subconjunto al azar de variables en cada división (`max_features`), y promedia sus
+  probabilidades. Promediar árboles distintos reduce la varianza; exigir hojas grandes (`min_samples_leaf`) evita
+  memorizar casos raros.
+- **Boosting (HistGradientBoosting).** Entrena árboles pequeños **en secuencia**: cada uno corrige los errores del
+  conjunto anterior siguiendo el gradiente de la función de pérdida. La versión de scikit-learn agrupa los valores en
+  histogramas, lo que la hace rápida, y admite valores nulos sin imputar. Suele ser muy precisa, pero es más sensible
+  a sus hiperparámetros.
+
+### Métricas de clasificación
+
+Con un umbral de decisión, cada predicción cae en una celda de la **matriz de confusión**: verdadero positivo (VP),
+falso positivo (FP), falso negativo (FN) o verdadero negativo (VN).
+
+- **Precisión** = VP / (VP + FP): de los podios predichos, cuántos lo fueron.
+- **Recall** = VP / (VP + FN): de los podios reales, cuántos encontró el modelo.
+- **F1** = 2 · precisión · recall / (precisión + recall): media armónica de las dos; solo es alta si ambas lo son.
+  Depende del umbral, por eso el umbral se eligió maximizando el F1 en validación.
+- **ROC-AUC**: área bajo la curva ROC, que grafica la tasa de verdaderos positivos frente a la de falsos positivos para
+  todos los umbrales. Vale 0.5 al azar y 1 con una separación perfecta. Con clases desbalanceadas es optimista: los
+  muchos negativos mantienen baja la tasa de falsos positivos.
+- **PR-AUC** (*average precision*): área bajo la curva precisión-recall para todos los umbrales. Al azar vale la
+  proporción de positivos (0.14 a 0.15 aquí), así que mide mejor el desempeño en la clase minoritaria. Es la métrica
+  con la que se eligió el modelo.
 
 ## MLflow
 

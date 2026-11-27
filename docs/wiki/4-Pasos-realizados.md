@@ -103,6 +103,7 @@ Es el notebook principal.
 ## 4.1. Visualizaciones generadas
 
 Los gráficos se generaron en los notebooks con Matplotlib y Bokeh, y se exportaron como PNG a `images/`.
+Cada figura lleva un número y una descripción del tipo de gráfico y de lo que muestra.
 
 ### Análisis de las columnas (notebook 02)
 
@@ -112,27 +113,45 @@ completas de 50 a 80 vueltas.
 
 ![Histogramas de los resultados de carrera](images/hist_race_results.png)
 
+**Figura 1.** Histogramas de las columnas numéricas de los resultados de carrera (grid, position, position_order, points
+y laps): grid tiene un pico en 0, los puntos se concentran en 0 y las vueltas forman dos grupos.
+
 **Clasificación.** La posición se reparte de forma uniforme entre 1 y 20; los tiempos de Q1, Q2 y Q3 se concentran entre
 70 y 110 segundos según el circuito.
 
 ![Histogramas de la clasificación](images/hist_qualifying.png)
+
+**Figura 2.** Histogramas de la clasificación (posición y tiempos de Q1, Q2 y Q3 en segundos): la posición se reparte de
+forma uniforme y los tiempos se concentran entre 70 y 110 s.
 
 **Campeonato de pilotos.** Los puntos se concentran en valores bajos y llegan a 575 (Verstappen en 2023, el récord del
 dataset).
 
 ![Histogramas del campeonato de pilotos](images/hist_driver_standings.png)
 
+**Figura 3.** Histogramas del campeonato de pilotos (puntos, posición y victorias acumuladas), concentrados cerca de 0 y
+con colas largas hacia la derecha.
+
 **Tiempos por vuelta** y **paradas en boxes** antes de la limpieza: los valores extremos de las banderas rojas (vueltas
 de más de dos horas, paradas de 51 minutos) hacen que los tiempos se vean como una sola barra.
 
 ![Histogramas de los tiempos por vuelta](images/hist_lap_times.png)
 
+**Figura 4.** Histogramas de lap_times antes de la limpieza (vuelta, posición y tiempo por vuelta): los tiempos extremos
+de las banderas rojas comprimen la distribución en una sola barra.
+
 ![Histogramas de las paradas en boxes](images/hist_pit_stops.png)
+
+**Figura 5.** Histogramas de pit_stops antes de la limpieza (número de parada, vuelta y duración): las paradas de varios
+minutos ocultan la distribución real.
 
 **Después de eliminar outliers**, los tiempos por vuelta se concentran entre 70 y 120 segundos y las paradas entre 18 y
 35 segundos.
 
 ![Histogramas de vueltas y paradas sin outliers](images/hist_clean_times.png)
+
+**Figura 6.** Histogramas del tiempo por vuelta y de la duración de las paradas después de eliminar los valores
+atípicos.
 
 ### Visualizaciones de la historia del campeonato (notebook 02)
 
@@ -142,16 +161,25 @@ en los 2010 y Red Bull en los 2020. Ferrari es la única que ganó en todas las 
 
 ![Victorias por escudería y década](images/wins_by_constructor_decade.png)
 
+**Figura 7.** Mapa de calor que detalla las victorias de las 10 escuderías más ganadoras en cada década de 1950 a 2024;
+el color y el número de cada celda indican las victorias.
+
 **Mapa de circuitos (Matplotlib, base de datos).** El tamaño indica los Grandes Premios corridos y el color, el año del
 primero. Los circuitos más antiguos y con más carreras están en Europa (Monza, Mónaco, Silverstone, Spa); los nuevos,
 en Asia, Medio Oriente y América.
 
 ![Mapa de circuitos](images/circuits_map.png)
 
+**Figura 8.** Diagrama de dispersión geográfico de los circuitos por latitud y longitud, con un panel ampliado de
+Europa; el tamaño indica los Grandes Premios disputados y el color, el año del primero.
+
 **Evolución del campeonato 2021 (Bokeh, base de datos).** Verstappen y Hamilton se alternaron el liderato y llegaron
 empatados a la última carrera; Verstappen terminó con 395.5 puntos frente a 387.5.
 
 ![Evolución del campeonato 2021](images/championship_2021.png)
+
+**Figura 9.** Gráfico de líneas que muestra los puntos acumulados por los cuatro primeros pilotos del campeonato 2021
+después de cada fecha.
 
 **Ritmo vuelta a vuelta en Abu Dhabi 2021 (Bokeh, CSV + base de datos).** Une `lap_times.csv` con los nombres de la base
 de datos. Los dos pilotos giraron alrededor de 88 segundos; los picos son las paradas y los coches de seguridad.
@@ -159,15 +187,23 @@ Verstappen cambió neumáticos con el último coche de seguridad y adelantó a H
 
 ![Ritmo vuelta a vuelta en Abu Dhabi 2021](images/pace_abu_dhabi_2021.png)
 
+**Figura 10.** Gráfico de líneas que compara el tiempo de cada vuelta de Verstappen y Hamilton en Abu Dhabi 2021; los
+picos corresponden a paradas y coches de seguridad.
+
 **Duración de las paradas por año (Matplotlib, CSV).** La mediana del tiempo en el pit lane se mantuvo entre 22 y 24
 segundos desde 2011: depende sobre todo del largo del pit lane y del límite de velocidad.
 
 ![Duración de las paradas por año](images/pit_stop_duration_by_year.png)
 
+**Figura 11.** Diagrama de cajas que describe la duración en el pit lane de cada parada por temporada, de 2011 a 2024.
+
 **Posición de salida vs. resultado (Matplotlib, base de datos).** Desde 1994, quien sale desde la pole gana el 48.1 %
 de las carreras y sube al podio en el 74.8 %; desde la quinta posición, la probabilidad de ganar baja a 2.6 %.
 
 ![Posición de salida vs. resultado](images/grid_vs_result.png)
+
+**Figura 12.** Gráfico de barras que describe el porcentaje de victorias y de podios según la posición de salida, de
+1994 a 2024.
 
 ### Clustering de pilotos (notebook 03)
 
@@ -176,29 +212,43 @@ ganó); los puntos por carrera tienen una cola hacia la derecha.
 
 ![Histogramas del perfil de los pilotos](images/hist_driver_profiles.png)
 
+**Figura 13.** Histogramas de las siete variables del perfil de los 251 pilotos usados en el clustering.
+
 **Temporadas en escala logarítmica.** La mayoría corrió pocas temporadas; `log(1 + x)` evita que los pocos con más de
 15 dominen la distancia.
 
 ![Temporadas con y sin logaritmo](images/hist_seasons_log.png)
+
+**Figura 14.** Histogramas de las temporadas disputadas por piloto, en escala original y con log(1 + x).
 
 **Método del codo y silueta.** La inercia baja rápido hasta k = 3; con k = 4 la silueta es 0.320, casi igual a la de
 k = 5, y los grupos son interpretables.
 
 ![Método del codo y coeficiente de silueta](images/elbow_silhouette.png)
 
+**Figura 15.** Gráficos de líneas del método del codo (inercia) y del coeficiente de silueta de K-Means según el número
+de grupos k.
+
 **Cantidad de pilotos en cada grupo.**
 
 ![Pilotos por grupo](images/drivers_per_group.png)
+
+**Figura 16.** Gráfico de barras que describe la cantidad de pilotos en cada uno de los cuatro grupos.
 
 **Grupos en las dos componentes principales (PCA).** Explican el 78.4 % de la varianza. La primera ordena a los pilotos
 por rendimiento, con los 15 campeones separados del resto; la segunda separa la zona media del fondo de parrilla.
 
 ![Grupos en las componentes principales](images/clusters_pca.png)
 
+**Figura 17.** Diagrama de dispersión de los pilotos en las dos componentes principales (PCA), coloreados por grupo; las
+estrellas marcan la mediana de cada grupo.
+
 **Tasa de abandonos vs. temporadas.** El fondo de parrilla abandona más de la mitad de las carreras y la zona media,
 menos de una de cada cuatro; los campeones y ganadores tienen las carreras más largas.
 
 ![Tasa de abandonos vs. temporadas](images/clusters_dnf_seasons.png)
+
+**Figura 18.** Diagrama de dispersión de la tasa de abandonos frente a las temporadas disputadas, coloreado por grupo.
 
 ### Clasificación de podio (notebook 04)
 
@@ -206,19 +256,29 @@ menos de una de cada cuatro; los campeones y ganadores tienen las carreras más 
 
 ![F1 según el umbral](images/podium_threshold.png)
 
+**Figura 19.** Gráfico de líneas del F1 de la clase podio en validación según el umbral de decisión; el punto rojo marca
+el umbral elegido (0.77).
+
 **Curvas ROC y precisión-recall en prueba.** El modelo (ROC-AUC 0.938, PR-AUC 0.716) queda por encima de la línea base
 (0.914 y 0.647).
 
 ![Curvas ROC y precisión-recall](images/podium_roc_pr.png)
 
+**Figura 20.** Curvas ROC y precisión-recall del modelo y de la línea base en el conjunto de prueba (2022-2024).
+
 **Matriz de confusión en prueba.** El modelo encuentra 147 de los 204 podios, 15 más que la línea base.
 
 ![Matriz de confusión](images/podium_confusion_matrix.png)
+
+**Figura 21.** Matrices de confusión de la línea base y del modelo en el conjunto de prueba (2022-2024).
 
 **Importancia de variables.** La posición de salida es, por mucho, la más importante; le siguen la clasificación, el
 puesto en el campeonato y la forma reciente de la escudería y del piloto.
 
 ![Importancia de variables por permutación](images/podium_feature_importance.png)
+
+**Figura 22.** Gráfico de barras horizontales que describe la importancia de cada variable por permutación: la caída
+media del PR-AUC al desordenarla.
 
 ### Asistente LLM (notebook 05)
 
@@ -227,3 +287,6 @@ texto-a-SQL falla sobre todo en estadísticas de pilotos y campeones, pero acier
 híbrida falla una de seis.
 
 ![Exactitud del asistente por categoría](images/llm_accuracy_by_category.png)
+
+**Figura 23.** Gráfico de barras que compara la exactitud de las estrategias híbrida y solo texto-a-SQL en cada
+categoría de pregunta.

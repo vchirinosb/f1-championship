@@ -19,6 +19,7 @@ Flask y una aplicación en Streamlit.
    - [4.1. Visualizaciones generadas](4-Pasos-realizados#41-visualizaciones-generadas)
 5. [Conclusiones](5-Conclusiones)
 6. [Bibliografía](6-Bibliografia)
+7. [Glosario](7-Glosario)
 
 ## Resultados principales
 

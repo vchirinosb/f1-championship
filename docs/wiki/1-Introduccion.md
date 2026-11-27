@@ -44,5 +44,5 @@ El código que comparten los notebooks, la API y la aplicación está en `src/f1
 están en el [README del repositorio](https://github.com/vchirinosb/f1-championship#ejecución).
 
 La sección [2](2-Marco-teorico) describe las tecnologías usadas, la [3](3-Descripcion-del-dataset) el dataset, la
-[4](4-Pasos-realizados) los pasos realizados y las visualizaciones, la [5](5-Conclusiones) las conclusiones y la
-[6](6-Bibliografia) la bibliografía.
+[4](4-Pasos-realizados) los pasos realizados y las visualizaciones, la [5](5-Conclusiones) las conclusiones, la
+[6](6-Bibliografia) la bibliografía y la [7](7-Glosario) un glosario de términos.
