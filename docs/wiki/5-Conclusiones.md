@@ -16,8 +16,8 @@
 
 ## Visualizaciones
 
-- Cada década tuvo una escudería dominante (Lotus, McLaren, Williams, Ferrari, Mercedes, Red Bull) y Ferrari es la
-  única que ganó en todas.
+- Cada década tuvo una escudería dominante (de los 70 a los 2020: Ferrari, McLaren, Williams, Ferrari, Mercedes y
+  Red Bull) y Ferrari es la única que ganó en todas.
 - El calendario nació en Europa y se extendió a Asia, Medio Oriente y América desde los años 2000.
 - La posición de salida es la variable que más se relaciona con el resultado: desde 1994, quien sale desde la pole gana
   el 48.1 % de las carreras y sube al podio en el 74.8 %.

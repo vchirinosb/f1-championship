@@ -136,9 +136,9 @@ de más de dos horas, paradas de 51 minutos) hacen que los tiempos se vean como 
 
 ### Visualizaciones de la historia del campeonato (notebook 02)
 
-**Victorias por escudería y década (Matplotlib, base de datos).** Cada década tiene una escudería dominante: Lotus en
-los 70, McLaren en los 80, Williams en los 90, Ferrari en los 2000, Mercedes en los 2010 y Red Bull en los 2020.
-Ferrari es la única que ganó en todas las décadas.
+**Victorias por escudería y década (Matplotlib, base de datos).** Cada década tiene una escudería dominante: Ferrari
+en los 70 (37 victorias, dos más que Team Lotus), McLaren en los 80, Williams en los 90, Ferrari en los 2000, Mercedes
+en los 2010 y Red Bull en los 2020. Ferrari es la única que ganó en todas las décadas.
 
 ![Victorias por escudería y década](images/wins_by_constructor_decade.png)
 
